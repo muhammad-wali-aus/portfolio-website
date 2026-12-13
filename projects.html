@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Projects | Muhammad Wali</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --bg-card: #111827;
+            --bg-card-hover: #1a2333;
+            --cyan-glow: #00e5ff;
+            --blue-accent: #3b82f6;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: rgba(0, 229, 255, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(0, 229, 255, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 60%, rgba(59, 130, 246, 0.05), transparent 25%);
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(9, 13, 22, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 1.3rem;
+        }
+
+        .brand span { color: var(--cyan-glow); }
+
+        .back-btn {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            border-color: var(--cyan-glow);
+            color: var(--cyan-glow);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 8rem 5% 5rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header h1 span { color: var(--cyan-glow); }
+        .page-header p { color: var(--text-muted); }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            background: var(--bg-card);
+            padding: 1.2rem;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .filter-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            text-transform: capitalize;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(0, 229, 255, 0.15);
+            color: var(--cyan-glow);
+            border-color: var(--cyan-glow);
+        }
+
+        .search-box {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-family: inherit;
+            width: 260px;
+            max-width: 100%;
+            outline: none;
+        }
+
+        .search-box:focus { border-color: var(--cyan-glow); }
+
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .project-row {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.6rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-row:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--cyan-glow);
+            transform: translateX(6px);
+        }
+
+        .row-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .row-icon {
+            font-size: 1.8rem;
+            color: var(--cyan-glow);
+            background: rgba(0, 229, 255, 0.1);
+            min-width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+
+        .row-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .row-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tags span {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            background: rgba(59, 130, 246, 0.15);
+            color: #93c5fd;
+            padding: 3px 9px;
+            border-radius: 5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--cyan-glow), var(--blue-accent));
+            color: #050811;
+            padding: 0.75rem 1.4rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .project-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .btn-primary { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="brand">MUHAMMAD <span>WALI</span></a>
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Project <span>Archive</span></h1>
+            <p>A complete list of my web apps, Unity games, AI models, and digital builds.</p>
+        </div>
+
+        <div class="controls">
+            <div id="filter-buttons-container" class="filter-buttons"></div>
+            <input type="text" id="searchInput" class="search-box" placeholder="Search projects..." onkeyup="searchProjects()">
+        </div>
+
+        <div id="all-projects-list" class="project-list"></div>
+    </div>
+
+    <script src="projects.js"></script>
+
+    <script>
+        const listContainer = document.getElementById('all-projects-list');
+        const filterContainer = document.getElementById('filter-buttons-container');
+        let currentCategory = 'all';
+
+        function buildFilterButtons() {
+            filterContainer.innerHTML = '';
+            const categories = ['all'];
+            myProjects.forEach(project => {
+                if (project.category && !categories.includes(project.category)) {
+                    categories.push(project.category);
+                }
+            });
+
+            categories.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.className = `filter-btn ${cat === currentCategory ? 'active' : ''}`;
+                btn.textContent = cat === 'all' ? 'All' : cat.toUpperCase();
+                btn.onclick = function() {
+                    filterProjects(cat, btn);
+                };
+                filterContainer.appendChild(btn);
+            });
+        }
+
+        function renderList(projectsToRender) {
+            listContainer.innerHTML = '';
+
+            if (projectsToRender.length === 0) {
+                listContainer.innerHTML = '<p style="text-align:center; color: var(--text-muted); padding: 2rem;">No projects found matching your search.</p>';
+                return;
+            }
+
+            projectsToRender.forEach(project => {
+                const row = document.createElement('div');
+                row.className = 'project-row';
+
+                let tagsHTML = '';
+                project.tags.forEach(tag => {
+                    tagsHTML += `<span>${tag}</span>`;
+                });
+
+                row.innerHTML = `
+                    <div class="row-left">
+                        <div class="row-icon"><i class="${project.icon}"></i></div>
+                        <div class="row-info">
+                            <h3>${project.title}</h3>
+                            <p>${project.description}</p>
+                            <div class="tech-tags">${tagsHTML}</div>
+                        </div>
+                    </div>
+                    <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        Launch <i class="fas fa-external-link-alt"></i>
+                    </a>
+                `;
+
+                listContainer.appendChild(row);
+            });
+        }
+
+        function filterProjects(category, btnElement) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            applyFilters();
+        }
+
+        function searchProjects() {
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+
+            const filtered = myProjects.filter(project => {
+                const matchesCategory = (currentCategory === 'all') || (project.category === currentCategory);
+                const matchesSearch = project.title.toLowerCase().includes(query) || 
+                                      project.description.toLowerCase().includes(query) ||
+                                      project.tags.some(t => t.toLowerCase().includes(query));
+                return matchesCategory && matchesSearch;
+            });
+
+            renderList(filtered);
+        }
+
+        buildFilterButtons();
+        renderList(myProjects);
+    </script>
+
+</body>
+</html>
